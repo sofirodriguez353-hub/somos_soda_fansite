@@ -1,0 +1,49 @@
+{% extends '_base.html' %}
+
+{% block title %}{{ album.titulo }} - Somos Soda{% endblock %}
+
+{% block content %}
+<a href="{% url 'lista_albumes' %}">← Volver a la lista de álbumes</a>
+
+<article>
+    <h1>{{ album.titulo }}</h1>
+
+    {% if album.portada_url %}
+    <div>
+        <img src="{{ album.portada_url }}" alt="Portada de {{ album.titulo }}" width="250">
+        
+        {% if album.portada_url_2 %}
+            <img src="{{ album.portada_url_2 }}" alt="Segunda portada de {{ album.titulo }}" width="250">
+        {% endif %}
+    </div>
+{% endif %}
+
+    <p><strong>Año de lanzamiento:</strong> {{ album.anio_lanzamiento }}</p>
+    <p><strong>Tipo de álbum:</strong> {{ album.get_tipo_display }}</p>
+
+    <hr>
+
+    {% if album.descripcion %}
+        <section>
+            <h3>Descripción</h3>
+            <p>{{ album.descripcion|linebreaks }}</p>
+        </section>
+    {% endif %}
+
+    <section>
+        <h3>Canciones del Álbum</h3>
+        {% if album.canciones.all %}
+            <ol>
+                {% for cancion in album.canciones.all %}
+                    <li>
+                        <a href="{% url 'detalle_cancion' cancion.id %}">{{ cancion.titulo }}</a> 
+                        ({{ cancion.duracion }})
+                    </li>
+                {% endfor %}
+            </ol>
+        {% else %}
+            <p><em>No hay canciones registradas para este álbum.</em></p>
+        {% endif %}
+    </section>
+</article>
+{% endblock %}

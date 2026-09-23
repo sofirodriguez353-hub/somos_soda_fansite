@@ -1,0 +1,20 @@
+{% extends '_base.html' %}
+
+{% block title %}Iniciar Sesión - Somos Soda{% endblock %}
+
+{% block content %}
+<p><a href="{% url 'home' %}">← Volver al Inicio</a></p>
+
+<h1>🔑 Iniciar Sesión</h1>
+
+<hr>
+
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Ingresar</button>
+</form>
+
+<hr>
+<p>¿Aún no tienes cuenta? <a href="{% url 'signup' %}">Regístrate aquí</a>.</p>
+{% endblock %}

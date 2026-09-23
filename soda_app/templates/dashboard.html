@@ -1,0 +1,42 @@
+{% extends '_base.html' %}
+
+{% block title %}Selector de Zonas - Somos Soda{% endblock %}
+
+{% block content %}
+<div>
+    <h2>🎛️ Panel Principal de Zonas</h2>
+    <p>Bienvenid@, <strong>{{ user.username }}</strong> 👋</p>
+    <p><a href="{% url 'logout' %}">🚪 Cerrar Sesión</a></p>
+</div>
+
+<hr>
+
+<section>
+    <h3>⚡ ZONA SODA</h3>
+    <p>Sumérgete en los orígenes de la banda, las biografías de sus integrantes y su evolución musical.</p>
+    <a href="{% url 'historia_banda' %}">Entrar a Zona Soda →</a>
+</section>
+
+<hr>
+
+<section>
+    <h3>📖 ZONA DE LECTURA</h3>
+    <p>Explora todos los álbumes de estudio, canciones destacadas, anécdotas y usa el Soda Randomizer.</p>
+    <ul>
+        <li><a href="{% url 'lista_albumes' %}">Discografía Completa</a></li>
+        <li><a href="{% url 'datos_curiosos' %}">Ecos y Anécdotas</a></li>
+        <li><a href="{% url 'randomizer' %}">🎲 Soda Randomizer</a></li>
+    </ul>
+</section>
+
+<hr>
+
+<section>
+    <h3>🎮 ZONA INTERACTIVA</h3>
+    <p>Participa activamente dejando tu mensaje en el muro de la comunidad o resolviendo la Trivia.</p>
+    <ul>
+        <li><a href="{% url 'muro_fans' %}">💬 Muro de Fans</a></li>
+        <li><a href="{% url 'trivia' %}">🏆 Trivia Soda</a></li>
+    </ul>
+</section>
+{% endblock %}

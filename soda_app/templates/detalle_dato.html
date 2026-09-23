@@ -1,0 +1,15 @@
+{% extends '_base.html' %}
+
+{% block title %}{{ dato.titulo }} - Anécdota{% endblock %}
+
+{% block content %}
+<p><a href="{% url 'datos_curiosos' %}">← Volver a Ecos y Anécdotas</a></p>
+
+<h1>💡 {{ dato.titulo }}</h1>
+
+<hr>
+
+<div>
+    <p>{{ dato.contenido }}</p>
+</div>
+{% endblock %}

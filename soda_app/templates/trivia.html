@@ -1,0 +1,78 @@
+{% extends '_base.html' %}
+
+{% block title %}Trivia Soda - Zona Interactiva{% endblock %}
+
+{% block content %}
+<p><a href="{% url 'dashboard' %}">← Volver al Panel de Zonas</a></p>
+
+<h1>🏆 Trivia Soda Stereo</h1>
+<p>¡Demuestra qué tanto conoces sobre la banda!</p>
+
+<hr>
+
+{% if puntaje is not None %}
+    <div>
+        <h2>🎯 Tu Resultado: {{ puntaje }} de {{ total }} correctas</h2>
+        {% if puntaje == 5 %}
+            <p><strong>¡Excelente! 🏆 Eres un verdadero máster de Soda Stereo.</strong></p>
+        {% elif puntaje >= 3 %}
+            <p><strong>¡Muy bien! 👍 Conoces bastante sobre la banda.</strong></p>
+        {% else %}
+            <p><strong>¡Sigue practicando! 🎧 Un par de álbumes más y serás un experto.</strong></p>
+        {% endif %}
+        <a href="{% url 'trivia' %}">Intentar de nuevo</a>
+    </div>
+    <hr>
+{% endif %}
+
+<form method="POST">
+    {% csrf_token %}
+
+    <fieldset>
+        <legend><strong>1. ¿En qué año se lanzó el álbum debut homónimo "Soda Stereo"?</strong></legend>
+        <label><input type="radio" name="p1" value="1982" required> 1982</label><br>
+        <label><input type="radio" name="p1" value="1984"> 1984</label><br>
+        <label><input type="radio" name="p1" value="1986"> 1986</label>
+    </fieldset>
+
+    <br>
+
+    <fieldset>
+        <legend><strong>2. ¿Cuál álbum contiene el tema "De Música Ligera"?</strong></legend>
+        <label><input type="radio" name="p2" value="Signos" required> Signos</label><br>
+        <label><input type="radio" name="p2" value="Doble Vida"> Doble Vida</label><br>
+        <label><input type="radio" name="p2" value="Canción Animal"> Canción Animal</label>
+    </fieldset>
+
+    <br>
+
+    <fieldset>
+        <legend><strong>3. ¿Cómo se llama el álbum en vivo grabado en 1997 antes de su separación?</strong></legend>
+        <label><input type="radio" name="p3" value="Me Verás Volver" required> Me Verás Volver</label><br>
+        <label><input type="radio" name="p3" value="El Último Concierto"> El Último Concierto</label><br>
+        <label><input type="radio" name="p3" value="Comfort y Música Para Volar"> Comfort y Música Para Volar</label>
+    </fieldset>
+
+    <br>
+
+    <fieldset>
+        <legend><strong>4. ¿Quién fue el baterista cofundador de la banda?</strong></legend>
+        <label><input type="radio" name="p4" value="Charly García" required> Charly García</label><br>
+        <label><input type="radio" name="p4" value="Charly Alberti"> Charly Alberti</label><br>
+        <label><input type="radio" name="p4" value="Marcelo Moura"> Marcelo Moura</label>
+    </fieldset>
+
+    <br>
+
+    <fieldset>
+        <legend><strong>5. ¿En qué ciudad grabaron y produjeron el álbum "Doble Vida"?</strong></legend>
+        <label><input type="radio" name="p5" value="Nueva York" required> Nueva York</label><br>
+        <label><input type="radio" name="p5" value="Londres"> Londres</label><br>
+        <label><input type="radio" name="p5" value="Buenos Aires"> Buenos Aires</label>
+    </fieldset>
+
+    <br>
+
+    <button type="submit">Enviar Respuestas 📩</button>
+</form>
+{% endblock %}

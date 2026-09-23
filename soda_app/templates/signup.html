@@ -1,0 +1,21 @@
+{% extends '_base.html' %}
+
+{% block title %}Registrarse - Somos Soda{% endblock %}
+
+{% block content %}
+<p><a href="{% url 'home' %}">← Volver al Inicio</a></p>
+
+<h1>📝 Crear una Cuenta</h1>
+<p>Únete a la comunidad de fanáticos de Soda Stereo.</p>
+
+<hr>
+
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Crear cuenta</button>
+</form>
+
+<hr>
+<p>¿Ya tienes una cuenta? <a href="{% url 'login' %}">Inicia sesión aquí</a>.</p>
+{% endblock %}

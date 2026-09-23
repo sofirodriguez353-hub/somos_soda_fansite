@@ -1,0 +1,39 @@
+{% extends '_base.html' %}
+
+{% block title %}Bienvenido - Somos Soda{% endblock %}
+
+{% block content %}
+<section>
+    <h2>⚡ Bienvenid@ a la experiencia Somos Soda</h2>
+    <p>
+        Un espacio dedicado a explorar la historia, discografía, secretos e interactuar 
+        con la comunidad apasionada de <strong>Soda Stereo</strong>.
+    </p>
+
+    {% if user.is_authenticated %}
+        <div>
+            <h3>¡Hola de nuevo, {{ user.username }}!</h3>
+            <p>Accede directamente al panel principal:</p>
+            <a href="{% url 'dashboard' %}">🚀 Entrar al Selector de Zonas</a>
+        </div>
+    {% else %}
+        <div>
+            <h3>¿Listo para unirte al rito?</h3>
+            <p>Para acceder a la discografía, trivias y el muro de fans, inicia sesión o crea tu cuenta:</p>
+            <a href="{% url 'login' %}">🔑 Iniciar Sesión</a> | 
+            <a href="{% url 'signup' %}">📝 Crear una Cuenta</a>
+        </div>
+    {% endif %}
+</section>
+
+<hr>
+
+<section>
+    <h3>¿Qué encontrarás aquí?</h3>
+    <ul>
+        <li><strong>⚡ Zona Soda:</strong> Conoce a detalle la historia de Gustavo Cerati, Zeta Bosio y Charly Alberti.</li>
+        <li><strong>📖 Zona de Lectura:</strong> Revisa la discografía completa, historias detrás de las canciones y curiosidades.</li>
+        <li><strong>🎮 Zona Interactiva:</strong> Deja tu huella en el muro de fans y pon a prueba tus conocimientos en la Trivia.</li>
+    </ul>
+</section>
+{% endblock %}

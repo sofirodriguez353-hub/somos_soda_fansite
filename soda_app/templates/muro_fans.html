@@ -1,0 +1,41 @@
+{% extends '_base.html' %}
+
+{% block title %}Muro de Fans - Zona Interactiva{% endblock %}
+
+{% block content %}
+<p><a href="{% url 'dashboard' %}">← Volver al Panel de Zonas</a></p>
+
+<h1>💬 Muro de Fans</h1>
+<p>¡Deja tu firma, mensaje o dedicatoria para la comunidad de Soda Stereo!</p>
+
+<hr>
+
+<section>
+    <h2>Dejar un mensaje</h2>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Enviar mensaje 🚀</button>
+    </form>
+</section>
+
+<hr>
+
+<section>
+    <h2>Mensajes de la Comunidad</h2>
+
+    {% for c in comentarios %}
+        <div>
+            <p><strong>{{ c.nombre }}</strong> {% if c.pais %}desde {{ c.pais }}{% endif %}</p>
+            {% if c.cancion_favorita %}
+                <p>🎵 <em>Canción favorita: {{ c.cancion_favorita }}</em></p>
+            {% endif %}
+            <p>{{ c.mensaje }}</p>
+            <small>Publicado el: {{ c.fecha_publicacion|date:"d/m/Y H:i" }}</small>
+        </div>
+        <hr>
+    {% empty %}
+        <p>Aún no hay mensajes en el muro. ¡Sé el primero en escribir!</p>
+    {% endfor %}
+</section>
+{% endblock %}

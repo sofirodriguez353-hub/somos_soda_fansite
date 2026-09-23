@@ -1,0 +1,25 @@
+{% extends '_base.html' %}
+
+{% block title %}Soda Randomizer - Zona de Lectura{% endblock %}
+
+{% block content %}
+<p><a href="{% url 'dashboard' %}">← Volver al Panel de Zonas</a></p>
+
+<h1>🎲 Soda Randomizer</h1>
+<p>Descubre una canción aleatoria del catálogo de Soda Stereo.</p>
+
+<hr>
+
+{% if cancion %}
+    <section>
+        <h2>🎧 Recomendación: <strong>{{ cancion.titulo }}</strong></h2>
+        <p><strong>Álbum:</strong> {{ cancion.album.titulo }} ({{ cancion.album.anio_lanzamiento }})</p>
+        <a href="{% url 'detalle_cancion' cancion.pk %}">Ver detalle de la canción →</a>
+    </section>
+{% else %}
+    <p>Aún no hay canciones cargadas en la base de datos.</p>
+{% endif %}
+
+<br>
+<a href="{% url 'randomizer' %}"><button type="button">🎲 Probá suerte de nuevo</button></a>
+{% endblock %}

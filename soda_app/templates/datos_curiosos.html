@@ -1,0 +1,21 @@
+{% extends '_base.html' %}
+
+{% block title %}Ecos y Anécdotas - Zona de Lectura{% endblock %}
+
+{% block content %}
+<p><a href="{% url 'dashboard' %}">← Volver al Panel de Zonas</a></p>
+
+<h1>💡 Ecos y Anécdotas de Soda Stereo</h1>
+
+<hr>
+
+<ul>
+    {% for dato in datos %}
+        <li>
+            <strong><a href="{% url 'detalle_dato' dato.pk %}">{{ dato.titulo }}</a></strong>
+        </li>
+    {% empty %}
+        <li>Aún no hay anécdotas registradas.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

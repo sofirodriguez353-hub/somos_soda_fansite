@@ -1,0 +1,48 @@
+{% extends '_base.html' %}
+
+{% block title %}{{ integrante.nombre }} - Somos Soda{% endblock %}
+
+{% block content %}
+<p><a href="{% url 'historia_banda' %}">← Volver a Historia e Integrantes</a></p>
+
+<h1>{{ integrante.nombre }}</h1>
+<p><strong>Rol:</strong> {{ integrante.get_rol_display }}</p>
+
+{% if integrante.fecha_nacimiento %}
+    <p><strong>Fecha de nacimiento:</strong> {{ integrante.fecha_nacimiento|date:"d/m/Y" }}</p>
+{% endif %}
+
+{% if integrante.lugar_nacimiento %}
+    <p><strong>Lugar de nacimiento:</strong> {{ integrante.lugar_nacimiento }}</p>
+{% endif %}
+
+<hr>
+
+{% if integrante.imagen_url %}
+    <div style="margin: 20px 0;">
+        <img src="{{ integrante.imagen_url }}" alt="Foto de {{ integrante.nombre }}" style="max-width: 350px; border-radius: 8px;">
+    </div>
+{% endif %}
+
+{% if integrante.biografia %}
+    <section>
+        <h3>Biografía</h3>
+        <p>{{ integrante.biografia }}</p>
+    </section>
+{% endif %}
+
+{% if integrante.instrumentos %}
+    <section>
+        <h3>Instrumentos Principales</h3>
+        <p>{{ integrante.instrumentos }}</p>
+    </section>
+{% endif %}
+
+{% if integrante.proyectos_post_soda %}
+    <section>
+        <h3>Proyectos / Carrera Solista</h3>
+        <p>{{ integrante.proyectos_post_soda }}</p>
+    </section>
+{% endif %}
+
+{% endblock %}

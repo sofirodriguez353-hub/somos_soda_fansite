@@ -1,0 +1,21 @@
+{% extends '_base.html' %}
+
+{% block title %}Discografía Completa - Somos Soda{% endblock %}
+
+{% block content %}
+<p><a href="{% url 'dashboard' %}">← Volver al Panel de Zonas</a></p>
+
+<h1>💿 Discografía Completa</h1>
+
+<hr>
+
+<ul>
+    {% for album in albumes %}
+        <li>
+            <strong><a href="{% url 'detalle_album' album.pk %}">{{ album.titulo }}</a></strong> ({{ album.anio_lanzamiento }})
+        </li>
+    {% empty %}
+        <li>Aún no hay álbumes cargados.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

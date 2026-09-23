@@ -1,0 +1,40 @@
+{% extends '_base.html' %}
+
+{% block title %}{{ cancion.titulo }} - Somos Soda{% endblock %}
+
+{% block content %}
+<p>
+    <a href="{% url 'detalle_album' cancion.album.id %}">← Volver al álbum {{ cancion.album.titulo }}</a>
+</p>
+
+<article>
+    <h1>🎵 {{ cancion.titulo }}</h1>
+    
+    <p><strong>Álbum:</strong> <a href="{% url 'detalle_album' cancion.album.id %}">{{ cancion.album.titulo }}</a></p>
+    <p><strong>Duración:</strong> {{ cancion.duracion }} min</p>
+
+    {% if cancion.link_yt_music %}
+        <p>
+            🎧 <a href="{{ cancion.link_yt_music }}" target="_blank">Escuchar en YouTube Music</a>
+        </p>
+    {% endif %}
+
+    <hr>
+
+    {% if cancion.comentario %}
+        <section>
+            <h3>Comentario</h3>
+            <p>{{ cancion.comentario|linebreaks }}</p>
+        </section>
+    {% endif %}
+
+    {% if cancion.letra %}
+        <section>
+            <h3>Letra</h3>
+            <blockquote>
+                <p>{{ cancion.letra|linebreaks }}</p>
+            </blockquote>
+        </section>
+    {% endif %}
+</article>
+{% endblock %}
